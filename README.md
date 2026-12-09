@@ -1,12 +1,36 @@
-<p align="center"><img src="docs/images/banner.svg" alt="homebrew-mcp-upgrade" width="900"/></p>
+<h1 align="center">GeiserX Homebrew tap</h1>
 
-<h1 align="center">homebrew-mcp-upgrade</h1>
+Homebrew casks for GeiserX apps. Today it holds one: CashPilotClub Desktop (formerly CashPilot Desktop).
 
-This was the Homebrew tap for [mcp-upgrade](https://github.com/GeiserX/mcp-upgrade), a command-line tool that upgraded the MCP servers installed for Claude Code, Cursor, Windsurf and VS Code. The tap is retired: it never held a formula, so `brew install` from it does not work, and mcp-upgrade itself is archived.
+## Install
 
-## Quick start
+```sh
+brew install --cask geiserx/tap/cashpilotclub
+```
 
-There is nothing to install from this tap. The last mcp-upgrade binaries, v0.1.2, are on the project's [releases page](https://github.com/GeiserX/mcp-upgrade/releases).
+This taps `geiserx/tap` and installs `cashpilot-desktop.app` into `/Applications`. The app is signed with a Developer ID and notarized by Apple.
+
+| Cask | App | Macs | Source |
+|---|---|---|---|
+| `cashpilotclub` | CashPilotClub Desktop | Apple silicon (Intel arrives with the next Desktop release) | [GeiserX/CashPilot-Desktop](https://github.com/GeiserX/CashPilot-Desktop) |
+
+CashPilotClub Desktop needs Docker Desktop or Podman. See [cashpilot.club](https://cashpilot.club/).
+
+## Update and remove
+
+```sh
+brew upgrade --cask cashpilotclub
+brew uninstall --cask cashpilotclub        # keeps your data
+brew uninstall --cask --zap cashpilotclub  # also removes the app's data and settings
+```
+
+## Why a tap
+
+The official homebrew/cask repository accepts a self-submitted app only above a notability bar (90 forks, 90 watchers or 225 stars). This tap needs no bar.
+
+## History
+
+Until 2026 this repository was the tap for mcp-upgrade, which is archived. That tap never held a formula.
 
 ## License
 
