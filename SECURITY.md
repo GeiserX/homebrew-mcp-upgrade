@@ -12,6 +12,8 @@ Instead, please use GitHub's private vulnerability reporting:
 
 I will respond within **48 hours** and work with you to understand and address the issue.
 
+A vulnerability in the CashPilotClub desktop app itself goes to the Security tab of [GeiserX/CashPilot-Desktop](https://github.com/GeiserX/CashPilot-Desktop/security).
+
 ### What to Include
 
 - Type of issue (e.g., XSS, SQL injection, authentication bypass)
@@ -33,4 +35,4 @@ Only the latest version receives security updates. Please always use the most re
 
 ## Contact
 
-For security questions that aren't vulnerabilities, open a regular issue or reach out via the repository's Discussions tab.
+For security questions that are not vulnerabilities, open a regular issue.
