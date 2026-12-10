@@ -14,23 +14,25 @@ This taps `geiserx/tap` and installs `cashpilot-desktop.app` into `/Applications
 |---|---|---|---|
 | `cashpilotclub` | CashPilotClub Desktop | Apple silicon (Intel arrives with the next Desktop release) | [GeiserX/CashPilot-Desktop](https://github.com/GeiserX/CashPilot-Desktop) |
 
-CashPilotClub Desktop needs Docker Desktop or Podman. See [cashpilot.club](https://cashpilot.club/).
+CashPilotClub Desktop runs earners in Docker or Podman, so one of them must be installed; the app's setup wizard helps if neither is. See [cashpilot.club](https://cashpilot.club/).
 
 ## Update and remove
 
 ```sh
 brew upgrade --cask cashpilotclub
 brew uninstall --cask cashpilotclub        # keeps your data
-brew uninstall --cask --zap cashpilotclub  # also removes the app's data and settings
+brew uninstall --cask --zap cashpilotclub  # also removes the app's data folder and settings
 ```
+
+Zap does not remove the logins and keys the app keeps in your keychain, or the containers and volumes it started in Docker or Podman.
 
 ## Why a tap
 
-The official homebrew/cask repository accepts a self-submitted app only above a notability bar (90 forks, 90 watchers or 225 stars). This tap needs no bar.
+The official homebrew/cask repository normally asks a self-submitted app to reach a notability bar first (at least 90 forks, 90 watchers or 225 stars). A tap has no such bar.
 
 ## History
 
-Until 2026 this repository was the tap for mcp-upgrade, which is archived. That tap never held a formula.
+From April 2026 this repository was the tap for [mcp-upgrade](https://github.com/GeiserX/mcp-upgrade), which is now archived. That tap never held a formula. The last mcp-upgrade binaries, v0.1.2, are on its [releases page](https://github.com/GeiserX/mcp-upgrade/releases).
 
 ## License
 
