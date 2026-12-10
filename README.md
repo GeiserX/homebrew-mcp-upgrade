@@ -12,7 +12,7 @@ This taps `geiserx/tap` and installs `cashpilot-desktop.app` into `/Applications
 
 | Cask | App | Macs | Source |
 |---|---|---|---|
-| `cashpilotclub` | CashPilotClub Desktop | Apple silicon (Intel arrives with the next Desktop release) | [GeiserX/CashPilot-Desktop](https://github.com/GeiserX/CashPilot-Desktop) |
+| `cashpilotclub` | CashPilotClub Desktop | Apple silicon only for now; Intel Macs need a later Desktop release | [GeiserX/CashPilot-Desktop](https://github.com/GeiserX/CashPilot-Desktop) |
 
 CashPilotClub Desktop runs earners in Docker or Podman, so one of them must be installed; the app's setup wizard helps if neither is. See [cashpilot.club](https://cashpilot.club/).
 
