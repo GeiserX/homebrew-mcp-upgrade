@@ -24,6 +24,8 @@ brew uninstall --cask cashpilotclub        # keeps your data
 brew uninstall --cask --zap cashpilotclub  # also removes the app's data folder and settings
 ```
 
+If you turned on the background helper, turn it off in the app's Settings before a plain uninstall. Otherwise its launchd entry stays behind. `--zap` removes it.
+
 Zap does not remove the logins and keys the app keeps in your keychain, or the containers and volumes it started in Docker or Podman. It also leaves the Secure VM's system files in `/Library`. If you set up the Secure VM, remove it on the app's Security page before you uninstall.
 
 ## Why a tap
