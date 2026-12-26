@@ -36,6 +36,17 @@ The official homebrew/cask repository normally asks a self-submitted app to reac
 
 From April 2026 this repository was the tap for [mcp-upgrade](https://github.com/GeiserX/mcp-upgrade), which is now archived. That tap never held a formula. The last mcp-upgrade binaries, v0.1.2, are on its [releases page](https://github.com/GeiserX/mcp-upgrade/releases).
 
+## Useful tools & discounts
+
+If you are setting up macOS tools or self-hosted apps alongside this tap, these tools and discounts pair well with it:
+
+- **[Raycast](https://raycast.com/?via=sergio-fernandez)** — a fast macOS launcher and workflow tool for developers.
+- **[Railway](https://railway.com?referralCode=QfZlHJ)** — deploy Docker containers and web services without managing a server; **$20 credit** when you upgrade to a paid plan.
+- **[CashPilot](https://github.com/GeiserX/CashPilot)** — another project by the same author: a self-hosted dashboard that puts idle homelab hardware to work.
+- More tools and discounts across GeiserX projects: **[geiserx.github.io/referrals](https://geiserx.github.io/referrals/)**.
+
+<sub>Some links above may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep this project maintained. Direct support: [GitHub Sponsors](https://github.com/sponsors/geiserx) · [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).</sub>
+
 ## License
 
 [GPL-3.0-or-later](LICENSE)
