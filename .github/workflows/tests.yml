@@ -59,24 +59,12 @@ jobs:
       # the deprecated `preflight` call of the cask is an error. A user gets a warning and the
       # install goes on, so these steps check the cask as a user runs it.
       # No `brew audit --new`: it applies homebrew/cask's notability bar, which a tap does not have.
-      - name: Audit, install, open and uninstall the changed casks
+      - name: Audit, install, open, uninstall and zap the changed casks
         if: >-
           !cancelled() && steps.packages-detect.outcome == 'success' && steps.packages-detect.outputs.testing_casks != ''
         env:
           TESTING_CASKS: ${{ steps.packages-detect.outputs.testing_casks }}
         run: |
           for cask in ${TESTING_CASKS//,/ }; do
-            brew audit --cask --online --strict "$cask"
-            brew install --cask "$cask"
-            app="/Applications/$(brew info --cask --json=v2 "$cask" | jq -er '[.casks[0].artifacts[].app // empty][0][0]')"
-            codesign --verify --deep --strict "$app"
-            spctl --assess --type execute --verbose=2 "$app"
-            "$app/Contents/MacOS/$(plutil -extract CFBundleExecutable raw "$app/Contents/Info.plist")" &
-            pid=$!
-            sleep 20
-            kill -0 "$pid" # The application is still open.
-            kill "$pid"
-            wait "$pid" || true
-            brew uninstall --cask "$cask"
-            [ ! -e "$app" ]
+            bash "$(brew --repository "$GITHUB_REPOSITORY")/.github/scripts/check-cask.sh" "$cask"
           done
