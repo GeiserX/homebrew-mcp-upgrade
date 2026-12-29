@@ -1,9 +1,9 @@
 cask "cashpilotclub" do
   arch arm: "arm64", intel: "amd64"
 
-  version "4.0.0"
-  sha256 arm:   "d26b438b7bf2d0c9d8d9b8107b8135eb35677ff5a29cd2f4687015f66b4b5864",
-         intel: "f0472841c05d187f596ab90206ce2c55ee6e89f670015a6a84c2e283fd480e4d"
+  version "4.0.1"
+  sha256 arm:   "bf972a341cfaa5a5879be50bc7f5dfd981230656527c8b8b589ee31bba71fbd4",
+         intel: "617d4dd6398fcb5505fe7969b67f516f4c79287f0307509dfd600c0415f49c20"
 
   url "https://github.com/GeiserX/CashPilot/releases/download/v#{version}/CashPilot-Desktop-darwin-#{arch}.zip"
   name "CashPilotClub Desktop"
