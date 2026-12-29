@@ -2,13 +2,15 @@
 
 Homebrew tap for GeiserX apps (`brew tap geiserx/tap`).
 
-- `Casks/cashpilotclub.rb`: CashPilotClub Desktop from GeiserX/CashPilot-Desktop releases. The token is `cashpilotclub`, not `cashpilot-desktop`: `brew audit --strict` refuses a token that ends in "desktop". The app bundle name `cashpilot-desktop.app`, the bundle ids and the helper label `cloud.cashpilot.desktop.helper` are kept on purpose: changing them breaks installs.
-- The cask's version and sha256 come from the release's `SHA256SUMS`; update them by hand for now. `packaging/render.sh` in GeiserX/CashPilot-Desktop renders its own copy, `packaging/homebrew/cashpilot-desktop.rb` (token `cashpilot-desktop`, one sha256 per Mac chip), which must be renamed to `cashpilotclub` before you copy it here. That copy also has `uninstall launchctl:` and `delete:` for the helper: drop them, because brew runs `uninstall` on every upgrade and would remove the user's helper. Keep the helper in `zap` only, as this cask does. `render.sh` exits 1 for a release without `CashPilot-Desktop-darwin-amd64.zip`, so it cannot render v2.3.0.
-- CI: `.github/workflows/tests.yml` runs `brew test-bot` (style, audit `--online`, plus `--strict` for a newly added cask only, install, uninstall). It passes `--skip-new` because `audit --new` checks homebrew/cask's notability bar, which does not apply to a tap.
-- Before you merge a cask change, check that cask by name, not the whole library. CI does not run `--strict` on a change to an existing cask. From the checkout, commit the change, then:
+- `Casks/cashpilotclub.rb`: CashPilotClub Desktop from GeiserX/CashPilot releases, for Apple silicon and Intel. The token is `cashpilotclub`, not `cashpilot-desktop`: `brew audit --strict` refuses a token that ends in "desktop". The app bundle name `cashpilot-desktop.app`, the bundle ids and the helper label `cloud.cashpilot.desktop.helper` are kept on purpose: changing them breaks installs.
+- The Desktop publishing run in GeiserX/CashPilot fills the cask and keeps it as the artifact `desktop-homebrew-cask`. The template is `rust/packaging/desktop/manifests/homebrew/cashpilotclub.rb` there. Copy the artifact to `Casks/`, remove its first comment line ("Template."), and keep `homepage "https://cashpilot.club/"`. Check both sha256 values against the release's `CashPilot-Desktop-SHA256SUMS`.
+- Keep the background helper in `zap` only. brew runs `uninstall` on every upgrade, so a stanza there would remove the user's helper.
+- Keep `preflight`. It runs the new app's upgrade check, which reads the user's data and stops the upgrade when the new version lacks a feature that the user has in use. `preflight_steps` runs with a home folder of its own, so the check would find no data and let every upgrade through. Homebrew's `Cask/InstallSteps` rule asks for `preflight_steps`, and Homebrew does not allow `rubocop:disable` in a cask, so the style commands here pass `--except-cops=Cask/InstallSteps`.
+- CI: `.github/workflows/tests.yml` runs style, `readall` and `audit` on the tap. For a changed cask it then runs `audit --online --strict`, installs it, opens it and uninstalls it. It does not use `brew test-bot --only-casks`: test-bot forces `HOMEBREW_DEVELOPER`, where the deprecated `preflight` call is an error. A user gets a warning and the install goes on. CI leaves out `audit --new`, because that checks homebrew/cask's notability bar, which does not apply to a tap.
+- Before you merge a cask change, check that cask by name, not the whole library. From the checkout, commit the change, then:
   ```sh
   brew untap geiserx/tap 2>/dev/null; brew tap geiserx/tap "$PWD"   # the tap clones this checkout's committed HEAD
-  brew style --cask geiserx/tap/cashpilotclub
+  brew style --except-cops=Cask/InstallSteps --cask geiserx/tap/cashpilotclub
   brew audit --cask --online --strict geiserx/tap/cashpilotclub
   ```
 - **License:** GPL-3.0-or-later
