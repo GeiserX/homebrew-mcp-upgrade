@@ -55,14 +55,28 @@ jobs:
         id: packages-detect
         if: github.event_name == 'pull_request'
 
-      # --skip-new: `brew audit --new` applies homebrew/cask's notability bar, which
-      # does not apply to a tap. A new cask gets `--strict` instead.
-      - run: |
-          brew test-bot --only-casks --skip-new \
-            --testing-casks="$TESTING_CASKS" \
-            --added-casks="$ADDED_CASKS"
+      # These steps replace `brew test-bot --only-casks`. test-bot forces HOMEBREW_DEVELOPER, where
+      # the deprecated `preflight` call of the cask is an error. A user gets a warning and the
+      # install goes on, so these steps check the cask as a user runs it.
+      # No `brew audit --new`: it applies homebrew/cask's notability bar, which a tap does not have.
+      - name: Audit, install, open and uninstall the changed casks
         if: >-
           !cancelled() && steps.packages-detect.outcome == 'success' && steps.packages-detect.outputs.testing_casks != ''
         env:
           TESTING_CASKS: ${{ steps.packages-detect.outputs.testing_casks }}
-          ADDED_CASKS: ${{ steps.packages-detect.outputs.added_casks }}
+        run: |
+          for cask in ${TESTING_CASKS//,/ }; do
+            brew audit --cask --online --strict "$cask"
+            brew install --cask "$cask"
+            app="/Applications/$(brew info --cask --json=v2 "$cask" | jq -er '[.casks[0].artifacts[].app // empty][0][0]')"
+            codesign --verify --deep --strict "$app"
+            spctl --assess --type execute --verbose=2 "$app"
+            "$app/Contents/MacOS/$(plutil -extract CFBundleExecutable raw "$app/Contents/Info.plist")" &
+            pid=$!
+            sleep 20
+            kill -0 "$pid" # The application is still open.
+            kill "$pid"
+            wait "$pid" || true
+            brew uninstall --cask "$cask"
+            [ ! -e "$app" ]
+          done
