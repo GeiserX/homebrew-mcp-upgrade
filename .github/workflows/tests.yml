@@ -43,7 +43,13 @@ jobs:
 
       - run: brew test-bot --only-setup
 
-      - run: brew test-bot --only-tap-syntax
+      # The three checks of `brew test-bot --only-tap-syntax`, which cannot leave out a style rule.
+      # Cask/InstallSteps asks for preflight_steps, which cannot read the user's own data folder.
+      - run: brew style --except-cops=Cask/InstallSteps "$GITHUB_REPOSITORY"
+
+      - run: brew readall --aliases --os=all --arch=all "$GITHUB_REPOSITORY"
+
+      - run: brew audit --except=installed --tap="$GITHUB_REPOSITORY"
 
       - run: brew test-bot --only-packages-detect
         id: packages-detect
