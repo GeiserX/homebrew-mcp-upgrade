@@ -13,7 +13,13 @@ trap 'rm -rf -- "$scratch"' EXIT
 
 fail() { echo "::error::$*" >&2; exit 1; }
 
-entries() { find "$@" -mindepth 1 -maxdepth 1 2> /dev/null || true; }
+entries() {
+	local dir
+	for dir in "$@"; do
+		[ -e "$dir" ] || [ -L "$dir" ] || continue
+		find -H "$dir" -mindepth 1 -maxdepth 1 || return
+	done
+}
 
 # What a removal must take back: applications, packages and launch jobs.
 # macOS starts and stops jobs of its own, and gives each open application a job that ends in a number.
@@ -24,12 +30,16 @@ system_state() {
 	{ launchctl list; sudo launchctl list; } | awk -F'\t' '$3 != "Label" && $3 !~ /^com\.apple\./ && $3 !~ /\.[0-9]+$/ { print "launch job: " $3 }'
 }
 
-# What --zap must take back too: the files of the application in the user's Library.
+# What --zap must take back too: top-level entries in the standard user Library folders.
+# Scope is intentionally limited to direct children of these seven folders (no recursion
+# across all of ~/Library, and omitting locations like Containers) to avoid false positives
+# from macOS background churn; nested files inside pre-existing folders or files in other
+# Library locations are not tracked.
 user_files() {
 	local folder
 	for folder in "Application Support" Caches HTTPStorages Logs Preferences "Saved Application State" WebKit; do
-		entries "$HOME/Library/$folder"
-	done | grep -vE '/(com\.apple\.[^/]*|Homebrew)$' | sed 's/^/file: /'
+		entries "$HOME/Library/$folder" || return
+	done | awk '!/\/(com\.apple\.[^\/]*|Homebrew)$/ { print "file: " $0 }'
 }
 
 # Fail when $1 lists something that is not in the state before the install.
