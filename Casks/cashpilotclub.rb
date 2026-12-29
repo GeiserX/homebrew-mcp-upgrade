@@ -46,6 +46,7 @@ cask "cashpilotclub" do
         "~/.tart/cache/IPSWs/UniversalMac_26.6.2_25G83_Restore.ipsw.part",
         "~/.tart/vms/CashPilot-VM",
         "~/Library/Application Support/com.cashpilot.desktop",
+        "~/Library/Application Support/com.cashpilot.desktop.keychain.lock",
         "~/Library/Application Support/com.wails.cashpilot-desktop",
         "~/Library/Caches/CashPilot",
         "~/Library/Caches/com.wails.cashpilot-desktop",
