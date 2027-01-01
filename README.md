@@ -5,10 +5,12 @@ Homebrew casks for GeiserX apps. Today it holds one: CashPilotClub Desktop (form
 ## Install
 
 ```sh
-brew install --cask geiserx/tap/cashpilotclub
+brew tap geiserx/mcp-upgrade
+brew trust --cask geiserx/mcp-upgrade/cashpilotclub
+brew install --cask geiserx/mcp-upgrade/cashpilotclub
 ```
 
-This taps `geiserx/tap` and installs `cashpilot-desktop.app` into `/Applications`. The app is signed with a Developer ID and notarized by Apple.
+Homebrew does not load a cask from a third-party tap until you trust it, and `--cask` limits the trust to this one app. The last command installs `cashpilot-desktop.app` into `/Applications`. The app is signed with a Developer ID and notarized by Apple.
 
 | Cask | App | Macs | Source |
 |---|---|---|---|
@@ -18,8 +20,19 @@ CashPilotClub Desktop runs earners in Docker or Podman, so one of them must be i
 
 ## Update and remove
 
+Quit the app before you update it. A window that stays open keeps running the old version.
+
 ```sh
+brew update
+brew trust --cask geiserx/mcp-upgrade/cashpilotclub
 brew upgrade --cask cashpilotclub
+```
+
+You need the trust line once if you installed the app as `geiserx/tap/cashpilotclub`, or before Homebrew asked for trust. Without it, `brew upgrade` alone skips the app and shows no message.
+
+To remove the app, use one of these commands:
+
+```sh
 brew uninstall --cask cashpilotclub        # keeps your data
 brew uninstall --cask --zap cashpilotclub  # also removes the app's data folder and settings
 ```
