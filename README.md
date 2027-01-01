@@ -5,10 +5,12 @@ Homebrew casks for GeiserX apps. Today it holds one: CashPilotClub Desktop (form
 ## Install
 
 ```sh
-brew install --cask geiserx/tap/cashpilotclub
+brew tap geiserx/mcp-upgrade
+brew trust --cask geiserx/mcp-upgrade/cashpilotclub
+brew install --cask geiserx/mcp-upgrade/cashpilotclub
 ```
 
-This taps `geiserx/tap` and installs `cashpilot-desktop.app` into `/Applications`. The app is signed with a Developer ID and notarized by Apple.
+Homebrew does not load a cask from a third-party tap until you trust it, and `--cask` limits the trust to this one app. The last command installs `cashpilot-desktop.app` into `/Applications`. The app is signed with a Developer ID and notarized by Apple.
 
 | Cask | App | Macs | Source |
 |---|---|---|---|
@@ -18,15 +20,26 @@ CashPilotClub Desktop runs earners in Docker or Podman, so one of them must be i
 
 ## Update and remove
 
+Quit the app before you update it. A window that stays open keeps running the old version.
+
 ```sh
+brew update
+brew trust --cask geiserx/mcp-upgrade/cashpilotclub
 brew upgrade --cask cashpilotclub
+```
+
+You need the trust line once if you installed the app as `geiserx/tap/cashpilotclub`, or before Homebrew asked for trust. Without it, `brew upgrade` alone skips the app and shows no message.
+
+To remove the app, use one of these commands:
+
+```sh
 brew uninstall --cask cashpilotclub        # keeps your data
 brew uninstall --cask --zap cashpilotclub  # also removes the app's data folder and settings
 ```
 
-If you turned on the background helper, turn it off in the app's Settings before a plain uninstall. Otherwise its launchd entry stays behind. `--zap` removes it.
+Before a plain uninstall, turn off **Earning in the background** at the end of the app's Settings. Otherwise the background helper keeps running without the app, and its launchd entry stays behind. `--zap` stops the helper and removes the entry. An uninstall also removes the trust, so you need the trust line again when you reinstall.
 
-Zap does not remove the logins and keys the app keeps in your keychain, or the containers and volumes it started in Docker or Podman. It also leaves the Secure VM's system files in `/Library`. If you set up the Secure VM, remove it on the app's Security page before you uninstall.
+Zap moves the app's data to the Trash, where it stays until you empty the Trash. Zap does not remove the logins and keys the app keeps in your keychain, or the containers and volumes it started in Docker or Podman. It also leaves the Secure VM's system files in `/Library`. If you set up the Secure VM, remove it on the app's Security page before you uninstall.
 
 ## Why a tap
 
